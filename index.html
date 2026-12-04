@@ -3,31 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bless Lin — Designer</title>
+  <title>Bless Lin — 3D Artist &amp; Digital Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fafaf8;
-      --text: #111;
-      --muted: #6b6b6b;
-      --line: #e4e4e0;
-      --card: #efefeb;
-      --accent: #ff5a36;
+      --bg: #070a14;          /* near-black navy */
+      --bg-2: #0c1222;        /* panels / cards */
+      --bg-3: #111a30;        /* image placeholders */
+      --text: #e8ecf4;        /* off-white body text */
+      --muted: #8a94ad;
+      --line: #1d2a4a;
+      --blue: #2f7bff;        /* electric blue accent */
+      --cyan: #5ee3ff;        /* hover */
+      --glow: 0 0 6px rgba(47, 123, 255, .55), 0 0 18px rgba(47, 123, 255, .25);
+      --glow-cyan: 0 0 6px rgba(94, 227, 255, .6), 0 0 22px rgba(94, 227, 255, .25);
+      --pixel: "Press Start 2P", ui-monospace, "Courier New", monospace;
+      --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: var(--body);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(47, 123, 255, .10), transparent 60%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 32px;
+    /* Subtle CRT scanlines over the whole page */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, .025) 0px,
+        rgba(255, 255, 255, .025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      mix-blend-mode: overlay;
+    }
+    /* Soft vignette like a CRT screen edge */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      box-shadow: inset 0 0 160px rgba(0, 0, 0, .55);
+    }
+
+    ::selection { background: var(--blue); color: #fff; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+    /* Pixel-font helpers */
+    .pixel, nav, .section-label, .section-head h2, .tag, .card h3, .job h3,
+    .soon h3, .hero .eyebrow, .press-start, .card .link, footer small {
+      font-family: var(--pixel);
+      font-weight: 400;
+      letter-spacing: 0;
     }
 
     /* Nav */
@@ -36,135 +82,305 @@
       justify-content: space-between;
       align-items: center;
       padding: 32px 0;
-      font-size: 14px;
+      font-size: 10px;
+      gap: 16px;
+      flex-wrap: wrap;
+      text-transform: uppercase;
     }
-    nav .logo { font-weight: 600; letter-spacing: -0.01em; }
-    nav ul { display: flex; gap: 28px; list-style: none; }
-    nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
-    nav a:hover { color: var(--text); }
+    nav .logo { color: var(--blue); text-shadow: var(--glow); }
+    nav ul { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; transition: color .15s, text-shadow .15s; }
+    nav a:hover, nav a:focus-visible { color: var(--cyan); text-shadow: var(--glow-cyan); outline: none; }
+    nav a:hover::before, nav a:focus-visible::before { content: "▸"; margin-right: 6px; }
 
     /* Hero */
-    .hero { padding: 96px 0 80px; }
+    .hero { padding: 96px 0 88px; }
     .hero .eyebrow {
-      font-size: 14px;
+      font-size: 10px;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 32px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      text-transform: uppercase;
+      line-height: 1.6;
     }
     .hero .eyebrow::before {
       content: "";
+      flex: none;
       width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
+      background: var(--cyan);
+      box-shadow: var(--glow-cyan);
     }
     .hero h1 {
-      font-size: clamp(56px, 11vw, 144px);
-      font-weight: 600;
-      line-height: 0.95;
-      letter-spacing: -0.045em;
+      font-family: var(--pixel);
+      font-weight: 400;
+      font-size: clamp(30px, 8vw, 88px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 2px rgba(255, 255, 255, .4), 4px 4px 0 var(--blue), 0 0 28px rgba(47, 123, 255, .35);
     }
-    .hero h1 span { color: var(--muted); font-weight: 400; }
+    .hero h1 .cursor {
+      display: inline-block;
+      width: .55em;
+      height: .9em;
+      margin-left: .15em;
+      vertical-align: -0.05em;
+      background: var(--blue);
+      box-shadow: var(--glow);
+      animation: blink 1.1s steps(1) infinite;
+    }
+    .hero .subtitle {
+      display: block;
+      margin-top: 28px;
+      font-size: clamp(20px, 3.2vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .press-start {
+      display: inline-block;
+      margin-top: 40px;
+      font-size: 11px;
+      color: var(--blue);
+      text-shadow: var(--glow);
+      text-decoration: none;
+      animation: blink 1.6s steps(1) infinite;
+    }
+    .press-start:hover { color: var(--cyan); text-shadow: var(--glow-cyan); animation: none; }
+    @keyframes blink { 50% { opacity: 0; } }
 
     /* Sections */
-    section { border-top: 1px solid var(--line); padding: 72px 0; }
-    .section-label {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-    }
+    section { border-top: 2px dashed var(--line); padding: 80px 0; }
 
-    /* About */
-    .about {
+    /* Menu-title labels: "> EXPERIENCE" */
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-shadow: var(--glow);
+      line-height: 1.8;
+    }
+    .split > .section-label::before { content: "> "; color: var(--cyan); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    /* Menu-title headings: "★ GAME TITLES" */
+    .section-head h2 {
+      font-size: clamp(16px, 2.6vw, 22px);
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .section-head h2::before { content: "★ "; color: var(--blue); text-shadow: var(--glow); }
+    .section-head .section-label { color: var(--muted); text-shadow: none; font-size: 9px; }
+
+    /* Two-column layout (label left, content right) */
+    .split {
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 48px;
     }
+
+    /* About */
     .about p {
-      font-size: clamp(20px, 2.4vw, 28px);
-      line-height: 1.45;
-      letter-spacing: -0.015em;
-    }
-    .about p + p {
-      margin-top: 20px;
-      font-size: 17px;
-      color: var(--muted);
-      letter-spacing: 0;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
     }
 
-    /* Work grid */
-    .work-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 40px;
-    }
-    .work-head h2 {
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-    }
-    .grid {
+    /* Experience */
+    .jobs { list-style: none; }
+    .job {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px 24px;
+      grid-template-columns: 1fr auto;
+      gap: 10px 24px;
+      padding: 28px 0;
+      border-bottom: 2px dotted var(--line);
     }
-    .card { text-decoration: none; color: inherit; display: block; }
-    .card .thumb {
+    .job:first-child { padding-top: 0; }
+    .job:last-child { border-bottom: none; padding-bottom: 0; }
+    .job h3 { font-size: 13px; line-height: 1.7; color: #fff; }
+    .job .company { color: var(--muted); }
+    .job .when { font-size: 14px; color: var(--cyan); text-align: right; white-space: nowrap; }
+    .job .note { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      font-size: 8px;
+      padding: 5px 8px 4px;
+      border: 2px solid var(--line);
+      color: var(--muted);
+      margin-left: 10px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .tag.now {
+      border-color: var(--blue);
+      color: var(--blue);
+      box-shadow: var(--glow);
+      text-shadow: var(--glow);
+    }
+
+    /* Image placeholders (shared by all cards and gallery) */
+    .thumb {
       aspect-ratio: 4 / 3;
-      background: var(--card);
-      border-radius: 6px;
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--bg-3);
+      border: 2px solid var(--line);
       overflow: hidden;
       position: relative;
       display: grid;
       place-items: center;
-      color: #b8b8b2;
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-family: var(--pixel);
+      font-size: 9px;
       text-transform: uppercase;
-      transition: transform .4s ease, background .4s ease;
+      text-align: center;
+      padding: 12px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-    .card:hover .thumb { transform: translateY(-4px); background: #e6e6e1; }
+    .thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Cards: game-menu items with a pixel border */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 28px;
+    }
+    .card {
+      background: var(--bg-2);
+      border: 2px solid var(--line);
+      box-shadow: 4px 4px 0 #000;
+      padding: 14px 14px 22px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card .thumb { border-width: 2px; }
+    .card:hover, .card:focus-within {
+      transform: translate(-2px, -4px);
+      border-color: var(--blue);
+      box-shadow: 6px 8px 0 #000, var(--glow);
+    }
     .card .meta {
       display: flex;
       justify-content: space-between;
-      margin-top: 14px;
-      font-size: 15px;
+      align-items: baseline;
+      gap: 16px;
+      margin-top: 18px;
     }
-    .card .meta h3 { font-weight: 500; font-size: 15px; }
-    .card .meta span { color: var(--muted); }
+    .card h3 { font-size: 12px; line-height: 1.7; color: #fff; }
+    .card:hover h3::before { content: "▸ "; color: var(--cyan); }
+    .card p { margin-top: 10px; font-size: 15px; color: var(--muted); }
+    .card .link {
+      font-size: 8px;
+      color: var(--blue);
+      white-space: nowrap;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 3px;
+      transition: color .15s, text-shadow .15s;
+    }
+    .card .link:hover, .card .link:focus-visible { color: var(--cyan); text-shadow: var(--glow-cyan); outline: none; }
+    .card .link.off { color: var(--muted); border-bottom: none; }
+
+    /* Coming soon */
+    .soon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--bg-2);
+      border: 2px dashed var(--blue);
+      box-shadow: var(--glow);
+      padding: 18px;
+    }
+    .soon h3 {
+      font-size: clamp(14px, 2.2vw, 20px);
+      line-height: 1.6;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 18px 0 14px;
+    }
+    .soon p { color: var(--muted); font-size: 17px; max-width: 420px; }
+    .soon .tag.now { animation: blink 1.6s steps(1) infinite; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery .thumb { aspect-ratio: 1 / 1; box-shadow: 4px 4px 0 #000; }
+    .gallery .thumb:hover {
+      transform: translate(-2px, -4px);
+      border-color: var(--blue);
+      box-shadow: 6px 8px 0 #000, var(--glow);
+    }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--line);
-      padding: 48px 0 64px;
+      border-top: 2px dashed var(--line);
+      padding: 56px 0 72px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 24px;
     }
+    footer .section-label { margin-bottom: 16px; }
+    footer .section-label::before { content: "> "; color: var(--cyan); }
     footer a.email {
-      font-size: clamp(24px, 4vw, 40px);
-      letter-spacing: -0.03em;
+      font-size: clamp(20px, 3.6vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
       color: var(--text);
       text-decoration: none;
-      border-bottom: 2px solid var(--text);
+      border-bottom: 2px solid var(--blue);
+      transition: color .15s, border-color .15s, text-shadow .15s;
+      word-break: break-all;
     }
-    footer a.email:hover { color: var(--accent); border-color: var(--accent); }
-    footer small { color: var(--muted); font-size: 13px; }
+    footer a.email:hover { color: var(--cyan); border-color: var(--cyan); text-shadow: var(--glow-cyan); }
+    footer small { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
     @media (max-width: 860px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .about { grid-template-columns: 1fr; gap: 20px; }
+      .split, .soon { grid-template-columns: 1fr; gap: 24px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
       .wrap { padding: 0 20px; }
       .grid { grid-template-columns: 1fr; }
-      nav ul { gap: 18px; }
-      .hero { padding: 64px 0 56px; }
+      nav { flex-direction: column; align-items: flex-start; }
+      nav ul { gap: 16px; }
+      .hero { padding: 56px 0 64px; }
+      .job { grid-template-columns: 1fr; }
+      .job .when { text-align: left; }
+      .card .meta { flex-direction: column; gap: 10px; }
+      section { padding: 64px 0; }
+    }
+
+    /* Respect people who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -174,46 +390,155 @@
       <div class="logo">Bless Lin</div>
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
 
     <header class="hero">
       <p class="eyebrow">Available for new projects</p>
-      <h1>Bless Lin<br><span>Designer.</span></h1>
+      <h1>Bless Lin<span class="cursor" aria-hidden="true"></span></h1>
+      <span class="subtitle">3D Artist &amp; Digital Creator</span>
+      <a class="press-start" href="#about" aria-label="Scroll to About me">Press Start ▸</a>
     </header>
 
-    <section id="about" class="about">
+    <!-- ABOUT -->
+    <section id="about" class="split about">
       <div class="section-label">About me</div>
       <div>
-        <p>I'm a designer focused on clear, thoughtful brand identities and digital products that feel simple to use.</p>
-        <p>Over the past few years I've worked with startups, studios, and independent clients on everything from visual identity and web design to product interfaces. I care about type, rhythm, and the small details that make work feel considered.</p>
+        <p>Hi, I'm Blessica! I'm a digital creator specialising in 3D modelling, with over five years of experience in game development. I love anything related to art, and I'm also passionate about desserts. A personal dessert project is coming soon!</p>
       </div>
     </section>
 
-    <section id="work">
-      <div class="work-head">
-        <h2>Selected work</h2>
-        <span class="section-label">2024 — 2026</span>
+    <!-- EXPERIENCE (newest first) -->
+    <section id="experience" class="split">
+      <div class="section-label">Experience</div>
+      <ul class="jobs">
+        <li class="job">
+          <div>
+            <h3>3D Artist <span class="tag now">Current</span></h3>
+            <div class="company">Indonesian game studio · Remote</div>
+          </div>
+          <div class="when">Present</div>
+          <div class="note">Current project under NDA.</div>
+        </li>
+        <li class="job">
+          <div>
+            <h3>3D Character Artist</h3>
+            <div class="company">Bandai Namco Studios Malaysia · Full-time</div>
+          </div>
+          <div class="when">4 yrs 6 mos</div>
+        </li>
+        <li class="job">
+          <div>
+            <h3>3D Artist</h3>
+            <div class="company">Blue Mushroom · Freelance</div>
+          </div>
+          <div class="when">6 mos</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- GAME TITLES -->
+    <section id="games">
+      <div class="section-head">
+        <h2>Game Titles</h2>
+        <span class="section-label">Projects I've worked on</span>
       </div>
       <div class="grid">
-        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project One</h3><span>Branding</span></div></a>
-        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Two</h3><span>Web Design</span></div></a>
-        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Three</h3><span>Product</span></div></a>
-        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Four</h3><span>Editorial</span></div></a>
-        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Five</h3><span>Packaging</span></div></a>
-        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Six</h3><span>Illustration</span></div></a>
+        <article class="card">
+          <div class="thumb" data-img="game-survival-quiz-city">Your image here</div>
+          <div class="meta">
+            <h3>Survival Quiz City</h3>
+            <a class="link" href="https://store.steampowered.com/app/1466930/" target="_blank" rel="noopener">Steam page</a>
+          </div>
+          <p>A multiplayer quiz battle royale from Bandai Namco Studios' GYAAR Studio label, released on PC in 2022.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb" data-img="game-blue-protocol">Your image here</div>
+          <div class="meta">
+            <h3>Blue Protocol</h3>
+            <span class="link off">Service ended</span>
+          </div>
+          <p>Bandai Namco's anime-style online action RPG, which ran in Japan until January 2025.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb" data-img="game-code-vein-2">Your image here</div>
+          <div class="meta">
+            <h3>Code Vein II</h3>
+            <a class="link" href="https://www.bandainamcoent.com/games/code-vein-ii" target="_blank" rel="noopener">Official site</a>
+          </div>
+          <p>Bandai Namco's action RPG sequel to Code Vein, launched on consoles and PC in January 2026.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb" data-img="game-zelda-ocarina-of-time">Your image here</div>
+          <div class="meta">
+            <h3>The Legend of Zelda: Ocarina of Time</h3>
+            <a class="link" href="https://www.nintendo.com/sg/games/switch2/aa9ja/index.html" target="_blank" rel="noopener">Official site</a>
+          </div>
+          <p>Nintendo's classic action-adventure, first released on the Nintendo 64 in 1998, now with a version for Nintendo Switch 2.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMING SOON: DESSERT PROJECT -->
+    <section id="dessert">
+      <article class="soon">
+        <div class="thumb" data-img="dessert-project">Your image here</div>
+        <div>
+          <span class="tag now" style="margin-left:0">Coming soon</span>
+          <h3>A personal dessert project</h3>
+          <p>Something sweet is on the way. Stay tuned.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="section-head">
+        <h2>Gallery</h2>
+        <span class="section-label">3D work</span>
+      </div>
+      <div class="gallery">
+        <div class="thumb" data-img="gallery-1">Your image here</div>
+        <div class="thumb" data-img="gallery-2">Your image here</div>
+        <div class="thumb" data-img="gallery-3">Your image here</div>
+        <div class="thumb" data-img="gallery-4">Your image here</div>
+        <div class="thumb" data-img="gallery-5">Your image here</div>
+        <div class="thumb" data-img="gallery-6">Your image here</div>
       </div>
     </section>
 
     <footer id="contact">
       <div>
-        <div class="section-label" style="margin-bottom:12px">Get in touch</div>
+        <div class="section-label">Get in touch</div>
         <a class="email" href="mailto:hello@yourname.com">hello@yourname.com</a>
       </div>
       <small>© 2026 Bless Lin</small>
     </footer>
   </div>
+
+  <script>
+    // Shows your artwork from the images folder in each placeholder.
+    // For data-img="gallery-1" it looks for images/gallery-1.jpg, then .jpeg, .png, .webp.
+    // If no file is found, the "Your image here" placeholder stays.
+    document.querySelectorAll('[data-img]').forEach(function (box) {
+      var exts = ['jpg', 'jpeg', 'png', 'webp'];
+      var i = 0;
+      var img = new Image();
+      img.alt = '';
+      img.onload = function () { box.appendChild(img); };
+      img.onerror = function () {
+        i++;
+        if (i < exts.length) img.src = 'images/' + box.dataset.img + '.' + exts[i];
+      };
+      img.src = 'images/' + box.dataset.img + '.' + exts[0];
+    });
+  </script>
 </body>
 </html>
