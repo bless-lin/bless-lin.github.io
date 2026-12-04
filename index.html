@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Designer</title>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --text: #111;
+      --muted: #6b6b6b;
+      --line: #e4e4e0;
+      --card: #efefeb;
+      --accent: #ff5a36;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 0;
+      font-size: 14px;
+    }
+    nav .logo { font-weight: 600; letter-spacing: -0.01em; }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 96px 0 80px; }
+    .hero .eyebrow {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero .eyebrow::before {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(56px, 11vw, 144px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+    }
+    .hero h1 span { color: var(--muted); font-weight: 400; }
+
+    /* Sections */
+    section { border-top: 1px solid var(--line); padding: 72px 0; }
+    .section-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+    }
+    .about p {
+      font-size: clamp(20px, 2.4vw, 28px);
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+    .about p + p {
+      margin-top: 20px;
+      font-size: 17px;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    /* Work grid */
+    .work-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 40px;
+    }
+    .work-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+    }
+    .card { text-decoration: none; color: inherit; display: block; }
+    .card .thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--card);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: #b8b8b2;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform .4s ease, background .4s ease;
+    }
+    .card:hover .thumb { transform: translateY(-4px); background: #e6e6e1; }
+    .card .meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    .card .meta h3 { font-weight: 500; font-size: 15px; }
+    .card .meta span { color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    footer a.email {
+      font-size: clamp(24px, 4vw, 40px);
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 2px solid var(--text);
+    }
+    footer a.email:hover { color: var(--accent); border-color: var(--accent); }
+    footer small { color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .about { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 20px; }
+      .grid { grid-template-columns: 1fr; }
+      nav ul { gap: 18px; }
+      .hero { padding: 64px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="logo">Your Name</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Available for new projects</p>
+      <h1>Your Name<br><span>Designer.</span></h1>
+    </header>
+
+    <section id="about" class="about">
+      <div class="section-label">About me</div>
+      <div>
+        <p>I'm a designer focused on clear, thoughtful brand identities and digital products that feel simple to use.</p>
+        <p>Over the past few years I've worked with startups, studios, and independent clients on everything from visual identity and web design to product interfaces. I care about type, rhythm, and the small details that make work feel considered.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="work-head">
+        <h2>Selected work</h2>
+        <span class="section-label">2024 — 2026</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project One</h3><span>Branding</span></div></a>
+        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Two</h3><span>Web Design</span></div></a>
+        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Three</h3><span>Product</span></div></a>
+        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Four</h3><span>Editorial</span></div></a>
+        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Five</h3><span>Packaging</span></div></a>
+        <a class="card" href="#"><div class="thumb">Image</div><div class="meta"><h3>Project Six</h3><span>Illustration</span></div></a>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <div class="section-label" style="margin-bottom:12px">Get in touch</div>
+        <a class="email" href="mailto:hello@yourname.com">hello@yourname.com</a>
+      </div>
+      <small>© 2026 Your Name</small>
+    </footer>
+  </div>
+</body>
+</html>
