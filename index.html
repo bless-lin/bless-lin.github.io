@@ -541,7 +541,7 @@
     }
     .viewer[hidden] { display: none; }
     .viewer.open { opacity: 1; }
-    .viewer .bar {
+    .viewer .vbar {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -555,7 +555,7 @@
     .viewer .count { margin-right: auto; color: #fff; }
     .viewer .hint { margin-right: 8px; }
     .viewer .res { color: var(--cyan); margin-right: 8px; }
-    .viewer .bar .scroll-btn { width: 36px; height: 36px; font-size: 11px; }
+    .viewer .vbar .scroll-btn { width: 36px; height: 36px; font-size: 11px; }
     .viewer .stage {
       position: relative;
       overflow: auto;
@@ -621,6 +621,7 @@
 
     /* Level badge (hero) */
     .level {
+      position: relative;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -655,7 +656,62 @@
       box-shadow: var(--glow-gold);
       transition: width 1.4s steps(14, end) .2s;
     }
-    html.xp-go .xp i { width: 72%; }
+    html.xp-go .xp i { width: var(--xp, 72%); }
+    .level .lv { cursor: help; }
+    .level .lv:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    /* Hover tooltip: "XP: 10% to LV.28" */
+    .xp-tip {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 10px);
+      z-index: 5;
+      white-space: nowrap;
+      font-size: 8px;
+      color: #fff;
+      background: var(--bg);
+      border: 2px solid var(--blue);
+      box-shadow: 3px 3px 0 #000;
+      padding: 7px 8px 6px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .15s, transform .15s steps(2, end);
+      pointer-events: none;
+    }
+    .xp-tip::after {           /* little pixel pointer under the box */
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 100%;
+      border: 5px solid transparent;
+      border-top-color: var(--blue);
+    }
+    .xp-tip b { color: var(--gold); font-weight: normal; }
+    .level.tip-on .xp-tip { opacity: 1; transform: none; }
+
+    /* First week of November: LEVEL UP! with a few twinkling pixel sparkles */
+    .lvup {
+      position: relative;
+      font-size: 8px;
+      color: var(--gold);
+      text-shadow: var(--glow-gold);
+      padding: 4px 10px;
+      animation: lvup-pop .5s steps(4, end) both 1.4s;
+    }
+    .lvup i {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      box-shadow: var(--glow-gold);
+      animation: twinkle 1.2s steps(1) infinite;
+    }
+    .lvup i:nth-child(1) { left: -2px;  top: -6px; }
+    .lvup i:nth-child(2) { right: 0;    top: -8px;  animation-delay: .3s; width: 3px; height: 3px; }
+    .lvup i:nth-child(3) { right: -6px; bottom: -4px; animation-delay: .6s; }
+    .lvup i:nth-child(4) { left: 30%;   bottom: -8px; animation-delay: .9s; width: 3px; height: 3px; }
+    @keyframes lvup-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
 
     /* Loading screen (shown once per visit) */
     #loader { display: none; }
@@ -734,7 +790,7 @@
     .skip:hover, .skip:focus-visible { color: var(--cyan); border-color: var(--cyan); outline: none; }
 
     /* Click sparkles and falling extras */
-    .spark { position: fixed; width: 4px; height: 4px; pointer-events: none; z-index: 95; }
+    .spark { position: fixed; width: 6px; height: 6px; pointer-events: none; z-index: 95; }
     .rain { position: fixed; inset: 0; pointer-events: none; z-index: 96; overflow: hidden; }
     .rain svg { position: absolute; top: 0; }
     .rain.still { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding-top: 110px; }
@@ -780,7 +836,7 @@
       .skip { top: 14px; right: 14px; }
       .scroller.gallery { grid-auto-columns: 44%; gap: 12px; }
       .viewer .hint { display: none; }
-      .viewer .bar { padding: 10px 12px; gap: 8px; }
+      .viewer .vbar { padding: 10px 12px; gap: 8px; }
       .viewer .stage { padding: 10px; }
     }
 
@@ -832,9 +888,10 @@
       <p class="eyebrow">Welcome to my page!</p>
       <h1>Bless Lin<span class="cursor" aria-hidden="true"></span></h1>
       <div class="level">
-        <span><span class="lv">LV.27</span>&nbsp; — 3D Artist</span>
+        <span><span class="lv" tabindex="0" aria-describedby="xp-tip">LV.27</span>&nbsp; — 3D Artist</span>
         <span class="xp-label" aria-hidden="true">XP</span>
         <span class="xp" aria-hidden="true"><i></i></span>
+        <span class="xp-tip" id="xp-tip" role="tooltip"></span>
       </div>
       <span class="subtitle">3D Artist &amp; Digital Creator</span>
       <a class="press-start" href="#about" aria-label="Scroll to About me">Press Start &gt;</a>
@@ -845,12 +902,14 @@
       <div class="section-label">About me</div>
       <div>
         <p>Hi, I’m Blessica! I’m a digital artist specialising in 3D modelling, with over five years of experience in game development. I enjoy turning ideas into something you can see and explore. Bringing each creation to life through shape, detail, and a little <span class="kao">imagination⭑.ᐟ</span></p>
-        <p>When I’m not creating for games, you’ll probably find me exploring art, discovering new desserts, or dreaming up something sweet of my own. I’m also working on a sweet little project with my sweet little team!—more on that <span class="kao">soon!♡</span></p>
+        <p>When I’m not creating for games, you’ll probably find me exploring art, discovering new desserts, or dreaming up something sweet of my own. I’m also cooking up a little project with my team — more on that <span class="kao">soon! ♡</span></p>
       </div>
     </section>
 
     <!-- EXPERIENCE (newest first), styled as a character select screen.
-         TIME bars are to scale: the longest role (54 months) is a full bar. -->
+         TIME bars are to scale: the longest role (51 months) is a full bar.
+         TIME counts both the first and last month (Feb 2022 - Apr 2026 = 51 months).
+         The current job's TIME is worked out from data-start, so it stays up to date. -->
     <section id="experience">
       <div class="section-head">
         <h2>Select your player</h2>
@@ -864,7 +923,8 @@
           <dl class="stats">
             <div class="stat"><dt>Studio</dt><dd>Indonesian game studio</dd></div>
             <div class="stat"><dt>Type</dt><dd>Remote</dd></div>
-            <div class="stat"><dt>Time</dt><dd><span class="val">Present</span><span class="bar ongoing" aria-hidden="true"><i></i></span></dd></div>
+            <div class="stat"><dt>Dates</dt><dd>Jul 2026 – Present</dd></div>
+            <div class="stat"><dt>Time</dt><dd><span class="val" data-start="2026-07">Present</span><span class="bar ongoing" aria-hidden="true"><i></i></span></dd></div>
           </dl>
           <p class="note">Current project under NDA.</p>
         </li>
@@ -875,7 +935,8 @@
           <dl class="stats">
             <div class="stat"><dt>Studio</dt><dd>Bandai Namco Studios Malaysia</dd></div>
             <div class="stat"><dt>Type</dt><dd>Full-time</dd></div>
-            <div class="stat"><dt>Time</dt><dd><span class="val">4 yrs 6 mos</span><span class="bar" aria-hidden="true"><i style="--fill:100%"></i></span></dd></div>
+            <div class="stat"><dt>Dates</dt><dd>Feb 2022 – Apr 2026</dd></div>
+            <div class="stat"><dt>Time</dt><dd><span class="val">4 yrs 3 mos</span><span class="bar" aria-hidden="true"><i style="--fill:100%"></i></span></dd></div>
           </dl>
         </li>
         <li class="fighter" data-level="1">
@@ -885,7 +946,8 @@
           <dl class="stats">
             <div class="stat"><dt>Studio</dt><dd>Blue Mushroom</dd></div>
             <div class="stat"><dt>Type</dt><dd>Freelance</dd></div>
-            <div class="stat"><dt>Time</dt><dd><span class="val">6 mos</span><span class="bar" aria-hidden="true"><i style="--fill:11%"></i></span></dd></div>
+            <div class="stat"><dt>Dates</dt><dd>Jul 2021 – Jan 2022</dd></div>
+            <div class="stat"><dt>Time</dt><dd><span class="val">7 mos</span><span class="bar" aria-hidden="true"><i style="--fill:14%"></i></span></dd></div>
           </dl>
         </li>
       </ul>
@@ -1014,6 +1076,18 @@
       img.src = 'images/' + box.dataset.img + '.' + exts[0];
     });
 
+    // Current job: show how long so far (e.g. "6 mos", "1 yr 2 mos"), counting
+    // the start month, from data-start="YYYY-MM".
+    document.querySelectorAll('.val[data-start]').forEach(function (el) {
+      var p = el.dataset.start.split('-'), now = new Date();
+      var m = (now.getFullYear() - Number(p[0])) * 12 + (now.getMonth() + 1 - Number(p[1])) + 1;
+      if (m < 1) return;
+      var y = Math.floor(m / 12), r = m % 12, out = [];
+      if (y) out.push(y + (y === 1 ? ' yr' : ' yrs'));
+      if (r) out.push(r + (r === 1 ? ' mo' : ' mos'));
+      el.textContent = out.join(' ') + ' so far';
+    });
+
     // Side-scrolling rows (Game Titles and Gallery): the arrow buttons in each
     // section move one card or column at a time and fade out at either end.
     document.querySelectorAll('section .scroller').forEach(function (row) {
@@ -1052,7 +1126,7 @@
       v.setAttribute('aria-modal', 'true');
       v.setAttribute('aria-label', 'Artwork viewer');
       v.innerHTML =
-        '<div class="bar">' +
+        '<div class="vbar">' +
           '<span class="count"></span>' +
           '<span class="hint">Click image to zoom</span>' +
           '<span class="res"></span>' +
@@ -1217,6 +1291,49 @@
         holder.innerHTML = sprite(rows, palette, scale, opts);
         return holder.firstChild;
       }
+
+      // 0. Level badge: LV is my age, worked out from my birth month and year
+      // (November 1999). Everyone levels up on 1 November. The XP bar shows how far
+      // we are from the last 1 November to the next one.
+      (function () {
+        const BIRTH_YEAR = 1999, LEVEL_UP_MONTH = 10;   // months count from 0, so 10 = November
+        const now = new Date();
+        let last = new Date(now.getFullYear(), LEVEL_UP_MONTH, 1);
+        if (now < last) last = new Date(now.getFullYear() - 1, LEVEL_UP_MONTH, 1);
+        const next = new Date(last.getFullYear() + 1, LEVEL_UP_MONTH, 1);
+        const level = last.getFullYear() - BIRTH_YEAR;
+        const progress = (now - last) / (next - last);   // 0 just after 1 Nov, nearly 1 by end of Oct
+        const pctText = Math.floor(progress * 100);
+
+        const box = document.querySelector('.level');
+        const lv = box.querySelector('.lv');
+        const tip = box.querySelector('.xp-tip');
+        lv.textContent = 'LV.' + level;
+        // keep a sliver visible on 1 November so the bar never looks broken
+        box.querySelector('.xp i').style.setProperty('--xp', Math.max(progress * 100, 2).toFixed(1) + '%');
+        tip.innerHTML = 'XP: ' + pctText + '% to <b>LV.' + (level + 1) + '</b>';
+
+        // tooltip on hover (badge or bar), keyboard focus, or a tap on phones
+        const on = function () { box.classList.add('tip-on'); };
+        const off = function () { box.classList.remove('tip-on'); };
+        [lv, box.querySelector('.xp')].forEach(function (el) {
+          el.addEventListener('mouseenter', on);
+          el.addEventListener('mouseleave', off);
+        });
+        lv.addEventListener('focus', on);
+        lv.addEventListener('blur', off);
+        lv.addEventListener('click', function () { box.classList.toggle('tip-on'); });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) off(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') off(); });
+
+        // first week of November: celebrate
+        if (now.getMonth() === LEVEL_UP_MONTH && now.getDate() <= 7) {
+          const up = document.createElement('span');
+          up.className = 'lvup';
+          up.innerHTML = '★ Level up! ★<i></i><i></i><i></i><i></i>';
+          box.appendChild(up);
+        }
+      })();
 
       // 1. Loading screen
       const loader = document.getElementById('loader');
@@ -1396,12 +1513,12 @@
             for (let i = 0; i < 8; i++) {
               const s = document.createElement('span');
               s.className = 'spark';
-              s.style.left = (e.clientX - 2) + 'px';
-              s.style.top = (e.clientY - 2) + 'px';
+              s.style.left = (e.clientX - 3) + 'px';
+              s.style.top = (e.clientY - 3) + 'px';
               s.style.background = COLORS[i % COLORS.length];
               document.body.appendChild(s);
               const angle = (i / 8) * Math.PI * 2 + Math.random() * 0.4;
-              const dist = 14 + Math.random() * 14;
+              const dist = 18 + Math.random() * 16;
               s.animate([
                 { transform: 'translate(0, 0)', opacity: 1 },
                 { transform: 'translate(' + Math.cos(angle) * dist + 'px, ' + Math.sin(angle) * dist + 'px)', opacity: 0 }
