@@ -1,5 +1,5 @@
 Put your images in this folder using these exact file names.
-Each name can end in .jpg, .jpeg, .png or .webp. Use lowercase, as shown.
+Each name can end in .jpg, .jpeg, .png, .webp or .jfif. Use lowercase, as shown.
 
 GAME TITLES (one per card)
   game-survival-quiz-city.jpg

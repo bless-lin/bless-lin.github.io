@@ -259,11 +259,47 @@
     }
 
     /* Cards: game-menu items with a pixel border */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px 28px;
+    /* Game Titles: side-scrolling row with snap */
+    .scroller {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 10px 0 4px;
+      scroll-behavior: smooth;
+      /* room so the hover lift and shadow aren't clipped */
+      padding: 8px 10px 22px 4px;
+      margin: -8px -10px 0 -4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--blue) var(--bg-2);
     }
+    .scroller::-webkit-scrollbar { height: 10px; }
+    .scroller::-webkit-scrollbar-track { background: var(--bg-2); border: 2px solid var(--line); }
+    .scroller::-webkit-scrollbar-thumb { background: var(--blue); }
+    .scroller .card {
+      flex: 0 0 calc((100% - 28px) / 2.3);
+      scroll-snap-align: start;
+    }
+    .scroll-btns { display: flex; gap: 10px; }
+    .scroll-btn {
+      font-family: var(--pixel);
+      font-size: 12px;
+      width: 40px;
+      height: 40px;
+      background: var(--bg-2);
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      box-shadow: 3px 3px 0 #000;
+      cursor: pointer;
+      transition: color .15s, border-color .15s, box-shadow .15s, opacity .15s;
+    }
+    .scroll-btn:hover:not(:disabled), .scroll-btn:focus-visible {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 3px 3px 0 #000, var(--glow-cyan);
+      outline: none;
+    }
+    .scroll-btn:disabled { opacity: .35; cursor: default; }
     .card {
       background: var(--bg-2);
       border: 2px solid var(--line);
@@ -367,7 +403,7 @@
     }
     @media (max-width: 560px) {
       .wrap { padding: 0 20px; }
-      .grid { grid-template-columns: 1fr; }
+      .scroller .card { flex-basis: 85%; }
       nav { flex-direction: column; align-items: flex-start; }
       nav ul { gap: 16px; }
       .hero { padding: 56px 0 64px; }
@@ -398,7 +434,7 @@
     </nav>
 
     <header class="hero">
-      <p class="eyebrow">Available for new projects</p>
+      <p class="eyebrow">Welcome to my page!</p>
       <h1>Bless Lin<span class="cursor" aria-hidden="true"></span></h1>
       <span class="subtitle">3D Artist &amp; Digital Creator</span>
       <a class="press-start" href="#about" aria-label="Scroll to About me">Press Start ▸</a>
@@ -446,8 +482,12 @@
       <div class="section-head">
         <h2>Game Titles</h2>
         <span class="section-label">Projects I've worked on</span>
+        <div class="scroll-btns">
+          <button class="scroll-btn" type="button" data-dir="-1" aria-label="Previous game">◀</button>
+          <button class="scroll-btn" type="button" data-dir="1" aria-label="Next game">▶</button>
+        </div>
       </div>
-      <div class="grid">
+      <div class="scroller" id="games-scroller" tabindex="0" aria-label="Game titles, scroll sideways">
         <article class="card">
           <div class="thumb" data-img="game-survival-quiz-city">Your image here</div>
           <div class="meta">
@@ -517,7 +557,7 @@
     <footer id="contact">
       <div>
         <div class="section-label">Get in touch</div>
-        <a class="email" href="mailto:hello@yourname.com">hello@yourname.com</a>
+        <a class="email" href="mailto:blessica.lim@gmail.com">blessica.lim@gmail.com</a>
       </div>
       <small>© 2026 Bless Lin</small>
     </footer>
@@ -525,10 +565,10 @@
 
   <script>
     // Shows your artwork from the images folder in each placeholder.
-    // For data-img="gallery-1" it looks for images/gallery-1.jpg, then .jpeg, .png, .webp.
+    // For data-img="gallery-1" it looks for images/gallery-1.jpg, then .jpeg, .png, .webp, .jfif.
     // If no file is found, the "Your image here" placeholder stays.
     document.querySelectorAll('[data-img]').forEach(function (box) {
-      var exts = ['jpg', 'jpeg', 'png', 'webp'];
+      var exts = ['jpg', 'jpeg', 'png', 'webp', 'jfif'];
       var i = 0;
       var img = new Image();
       img.alt = '';
@@ -539,6 +579,30 @@
       };
       img.src = 'images/' + box.dataset.img + '.' + exts[0];
     });
+
+    // Game Titles side scroll: arrow buttons move one card at a time
+    // and fade out at either end.
+    (function () {
+      var row = document.getElementById('games-scroller');
+      var btns = document.querySelectorAll('.scroll-btn');
+      function step() {
+        var card = row.querySelector('.card');
+        return card.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 28);
+      }
+      function update() {
+        var max = row.scrollWidth - row.clientWidth - 8;
+        btns[0].disabled = row.scrollLeft <= 8;
+        btns[1].disabled = row.scrollLeft >= max;
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          row.scrollBy({ left: step() * Number(b.dataset.dir) });
+        });
+      });
+      row.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
   </script>
 </body>
 </html>
