@@ -692,6 +692,7 @@
       if (!sessionStorage.getItem('bl-loader-seen') &&
           !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('show-loader');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       }
     } catch (e) {}
   </script>
@@ -754,7 +755,7 @@
         <li class="fighter is-selected" data-level="3">
           <span class="marker" aria-hidden="true">P1</span>
           <div class="portrait" aria-hidden="true"><span class="slot">01</span></div>
-          <h3>3D Artist <span class="tag now">Current</span></h3>
+          <h3>Art Studio Development Associate <span class="tag now">Current</span></h3>
           <dl class="stats">
             <div class="stat"><dt>Studio</dt><dd>Indonesian game studio</dd></div>
             <div class="stat"><dt>Type</dt><dd>Remote</dd></div>
@@ -963,6 +964,10 @@
         const skipBtn = loader.querySelector('.skip');
         let filled = 0, ready = false, closed = false;
         page.inert = true;
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // don't reopen partway down
+        const toTop = function () { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+        toTop();
+        window.addEventListener('load', toTop); // undo any jump the browser makes once the page finishes loading
 
         // Fill block by block at an uneven pace, with a short pause at 37%,
         // like a real game loading its next area.
@@ -984,32 +989,32 @@
           loader.classList.add('ready');
           startBtn.focus({ preventScroll: true });
         }
-        function close(toGames) {
+        function close() {
           if (closed) return;
           closed = true;
           clearTimeout(timer);
           document.removeEventListener('keydown', onKey);
+          toTop(); // move to the name before the fade, so nothing else shows through
           loader.classList.add('closing');
           setTimeout(function () {
             page.inert = false;
             root.classList.remove('show-loader');
             loader.remove();
             startXP();
-            if (toGames) document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
           }, 450);
         }
         function onKey(e) {
           if (e.target === skipBtn) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            if (ready) close(true); else finish();
+            if (ready) close(); else finish();
           } else if (e.key === 'Escape') {
-            close(false);
+            close();
           }
         }
         document.addEventListener('keydown', onKey);
-        startBtn.addEventListener('click', function () { close(true); });
-        skipBtn.addEventListener('click', function () { close(false); });
+        startBtn.addEventListener('click', close);
+        skipBtn.addEventListener('click', close);
       } else {
         loader.remove();
         startXP();
@@ -1056,17 +1061,11 @@
       function bunny(level) {
         const rows = BUNNY_HEAD.concat(BUNNY_BODY[level]);
         rows.push(rows[rows.length - 1]); // spare row hidden below the frame, shown when the bunny bobs up
-        if (level === 3) { // crown between the ears
-          const put = function (y, s) { rows[y] = rows[y].slice(0, 6) + s + rows[y].slice(10); };
-          put(4, 'y..y');
-          put(5, 'yyyy');
-          put(6, 'yjjy');
-        }
         return rows;
       }
       const BUNNY_COLORS = {
         w: '#f4f1fa', g: '#c9c3dd', p: '#ffb3cf', e: '#070a14', E: '#070a14', L: '#5a9bff', n: '#ff8fb1', c: '#ffc2d6',
-        s: '#5ee3ff', S: '#2fb8d9', b: '#2f7bff', B: '#1d4fb0', y: '#ffd23f', j: '#2f7bff'
+        s: '#5ee3ff', S: '#2fb8d9', b: '#2f7bff', B: '#1d4fb0'
       };
       const fighters = document.querySelectorAll('.fighter');
       fighters.forEach(function (f) {
