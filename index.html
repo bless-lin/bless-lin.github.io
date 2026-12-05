@@ -198,6 +198,8 @@
       line-height: 1.6;
       letter-spacing: -0.01em;
     }
+    .about p + p { margin-top: 1em; }
+    .about .kao { white-space: nowrap; letter-spacing: 0; }
 
     /* Experience: character select screen */
     .roster {
@@ -465,9 +467,14 @@
       gap: 40px;
       align-items: center;
       background: var(--bg-2);
-      border: 2px dashed var(--blue);
-      box-shadow: var(--glow);
+      border: 2px solid var(--line);
+      box-shadow: 4px 4px 0 #000;
       padding: 18px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .soon:hover {
+      border-color: var(--blue);
+      box-shadow: 6px 6px 0 #000, var(--glow);
     }
     .soon h3 {
       font-size: clamp(14px, 2.2vw, 20px);
@@ -837,7 +844,8 @@
     <section id="about" class="split about">
       <div class="section-label">About me</div>
       <div>
-        <p>Hi, I'm Blessica! I'm a digital creator specialising in 3D modelling, with over five years of experience in game development. I love anything related to art, and I'm also passionate about desserts. A personal dessert project is coming soon!</p>
+        <p>Hi, I’m Blessica! I’m a digital artist specialising in 3D modelling, with over five years of experience in game development. I enjoy turning ideas into something you can see and explore. Bringing each creation to life through shape, detail, and a little <span class="kao">imagination⭑.ᐟ</span></p>
+        <p>When I’m not creating for games, you’ll probably find me exploring art, discovering new desserts, or dreaming up something sweet of my own. I’m also working on a sweet little project with my sweet little team!—more on that <span class="kao">soon!♡</span></p>
       </div>
     </section>
 
@@ -895,30 +903,12 @@
       </div>
       <div class="scroller" id="games-scroller" tabindex="0" aria-label="Game titles, scroll sideways">
         <article class="card">
-          <div class="thumb" data-img="game-survival-quiz-city">Your image here</div>
+          <div class="thumb" data-img="game-zelda-ocarina-of-time">Your image here</div>
           <div class="meta">
-            <h3>Survival Quiz City</h3>
-            <a class="link" href="https://store.steampowered.com/app/1466930/" target="_blank" rel="noopener">Steam page</a>
+            <h3>The Legend of Zelda: Ocarina of Time</h3>
+            <a class="link" href="https://www.nintendo.com/sg/games/switch2/aa9ja/index.html" target="_blank" rel="noopener">Official site</a>
           </div>
-          <p>A multiplayer quiz battle royale from Bandai Namco Studios' GYAAR Studio label, released on PC in 2022.</p>
-        </article>
-
-        <article class="card">
-          <div class="thumb" data-img="game-boomeroad">Your image here</div>
-          <div class="meta">
-            <h3>Boomeroad</h3>
-            <a class="link" href="https://store.steampowered.com/app/2512820/" target="_blank" rel="noopener">Steam page</a>
-          </div>
-          <p>A rail-sliding action game from Bandai Namco Studios' GYAAR Studio label, where you draw boomerang-shaped rails through floating ancient ruins.</p>
-        </article>
-
-        <article class="card">
-          <div class="thumb" data-img="game-blue-protocol">Your image here</div>
-          <div class="meta">
-            <h3>Blue Protocol</h3>
-            <span class="link off">Service ended</span>
-          </div>
-          <p>Bandai Namco's anime-style online action RPG, which ran in Japan until January 2025.</p>
+          <p>Nintendo's classic action-adventure, first released on the Nintendo 64 in 1998, now with a version for Nintendo Switch 2.</p>
         </article>
 
         <article class="card">
@@ -931,12 +921,30 @@
         </article>
 
         <article class="card">
-          <div class="thumb" data-img="game-zelda-ocarina-of-time">Your image here</div>
+          <div class="thumb" data-img="game-blue-protocol">Your image here</div>
           <div class="meta">
-            <h3>The Legend of Zelda: Ocarina of Time</h3>
-            <a class="link" href="https://www.nintendo.com/sg/games/switch2/aa9ja/index.html" target="_blank" rel="noopener">Official site</a>
+            <h3>Blue Protocol</h3>
+            <span class="link off">Service ended</span>
           </div>
-          <p>Nintendo's classic action-adventure, first released on the Nintendo 64 in 1998, now with a version for Nintendo Switch 2.</p>
+          <p>Bandai Namco's anime-style online action RPG, which ran in Japan until January 2025.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb" data-img="game-boomeroad">Your image here</div>
+          <div class="meta">
+            <h3>Boomeroad</h3>
+            <a class="link" href="https://store.steampowered.com/app/2512820/" target="_blank" rel="noopener">Steam page</a>
+          </div>
+          <p>A rail-sliding action game from Bandai Namco Studios' GYAAR Studio label, where you draw boomerang-shaped rails through floating ancient ruins.</p>
+        </article>
+
+        <article class="card">
+          <div class="thumb" data-img="game-survival-quiz-city">Your image here</div>
+          <div class="meta">
+            <h3>Survival Quiz City</h3>
+            <a class="link" href="https://store.steampowered.com/app/1466930/" target="_blank" rel="noopener">Steam page</a>
+          </div>
+          <p>A multiplayer quiz battle royale from Bandai Namco Studios' GYAAR Studio label, released on PC in 2022.</p>
         </article>
       </div>
     </section>
